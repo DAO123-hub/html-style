@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="EN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Profile Card</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+            width: 280px;
+            transition: transform 0.3s ease; /* Added for JS interaction */
+        }
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #6c5ce7;
+            margin: 0 auto 15px;
+        }
+        h2 { margin: 10px 0 5px; color: #333; }
+        p { color: #777; font-size: 14px; }
+        .btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn.following {
+            background: #2ecc71; /* Green color for following state */
+        }
+        .btn:hover { background: #a29bfe; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="profileCard">
+        <div class="profile-pic"></div>
+        <h2 id="userName">Alex Rivera</h2>
+        <p>UX Designer & Coffee Enthusiast</p>
+        <button class="btn" id="followBtn">Follow</button>
+    </div>
+
+    <script>
+        // 1. Select the elements
+        const followBtn = document.getElementById('followBtn');
+        const card = document.getElementById('profileCard');
+
+        // 2. Add an Event Listener for the click
+        followBtn.addEventListener('click', () => {
+            // Toggle the text
+            if (followBtn.innerText === "Follow") {
+                followBtn.innerText = "Following";
+                followBtn.classList.add('following');
+                alert("You are now following Alex!");
+            } else {
+                followBtn.innerText = "Follow";
+                followBtn.classList.remove('following');
+            }
+        });
+
+        // 3. Add a hover effect using JS
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'scale(1.05)';
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'scale(1)';
+        });
+    </script>
+
+</body>
+</html>
